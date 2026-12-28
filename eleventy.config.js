@@ -104,13 +104,6 @@ export default function(eleventyConfig) {
     return d.toLocaleDateString('en-US', options);
   });
 
-  // Add a filter for month/year format
-  eleventyConfig.addFilter("monthYear", (date) => {
-    const d = new Date(date);
-    const options = { year: 'numeric', month: 'short' };
-    return d.toLocaleDateString('en-US', options);
-  });
-
   // Add a filter for ISO date format (for datetime attribute)
   eleventyConfig.addFilter("isoDate", (date) => {
     const d = new Date(date);
