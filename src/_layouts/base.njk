@@ -5,12 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ description or site.description }}">
   <title>{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="theme-color" content="#181829">
+  <link rel="icon" href="/assets/initials.svg">
+  <script>
+    // Restore the palette before the stylesheet paints the page.
+    try {
+      const theme = localStorage.getItem('site-theme');
+      if (Object.hasOwn({{ themes | dump | safe }}, theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/assets/js/theme.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   {% include "nav.njk" %}
 
-  <main class="flex-1 py-12">
+  <main class="flex-1 py-8 sm:py-10">
     {{ content | safe }}
   </main>
 

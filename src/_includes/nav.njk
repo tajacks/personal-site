@@ -1,18 +1,20 @@
-<header class="border-b border-border">
-  <nav class="container-narrow py-4">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a href="/" class="text-text-primary font-semibold hover:text-accent-400 transition-colors">
-        {{ site.title }}
-      </a>
-      <ul class="flex flex-wrap items-center gap-3 sm:gap-6 text-sm">
+<header>
+  <nav class="container-narrow flex flex-wrap items-center gap-2 pt-7 sm:pt-10" aria-label="Main">
+    <a href="/" class="site-name" aria-label="{{ site.title }} home"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    {% set inNotes = page.url.startsWith('/notes/') or page.url.startsWith('/series/') %}
+    <div class="ml-auto flex items-center gap-2 min-[22rem]:gap-4 sm:gap-8">
+      <ul class="flex gap-[inherit]">
         {% for item in site.nav %}
         <li>
-          <a href="{{ item.url }}" class="nav-link{% if page.url == item.url %} nav-link-active{% endif %}">
+          <a href="{{ item.url }}" class="nav-link"
+            {% if page.url == item.url %}aria-current="page"
+            {% elif item.url == '/notes/' and inNotes %}aria-current="location"{% endif %}>
             {{ item.text }}
           </a>
         </li>
         {% endfor %}
       </ul>
+      {% include "theme-picker.njk" %}
     </div>
   </nav>
 </header>
