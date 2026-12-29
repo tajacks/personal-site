@@ -1,0 +1,122 @@
+/* Default palette (Dusk) */
+@theme {
+  --color-bg-primary: #181829;
+  --color-bg-secondary: #202139;
+  --color-bg-tertiary: #2b2b46;
+  --color-border: #383751;
+  --color-border-subtle: #69678a;
+  --color-text-primary: #f0e7f5;
+  --color-text-secondary: #d3d2e6;
+  --color-text-muted: #aaa7c6;
+  --color-accent-400: #99bbed;
+  --color-accent-500: #88a9dc;
+  --color-accent-600: #c6ddff;
+  --color-heading: #d9c9ed;
+}
+
+/* The same palette colours the page and its sample in the picker. */
+[data-theme="dusk"].swatch {
+  --color-bg-primary: --theme(--color-bg-primary inline);
+  --color-heading: --theme(--color-heading inline);
+  --color-accent-400: --theme(--color-accent-400 inline);
+}
+
+[data-theme="algonquin"] {
+  --banner: url("/assets/algonquin.webp");
+  --color-bg-primary: #242a28;
+  --color-bg-secondary: #2b3330;
+  --color-bg-tertiary: #343e3a;
+  --color-border: #46524d;
+  --color-border-subtle: #74817a;
+  --color-text-primary: #efede2;
+  --color-text-secondary: #d7d9cf;
+  --color-text-muted: #adb9af;
+  --color-accent-400: #a6c8d5;
+  --color-accent-500: #90b6c6;
+  --color-accent-600: #c8e1e9;
+  --color-heading: #c6d3b7;
+}
+
+[data-theme="atlantic"] {
+  --banner: url("/assets/atlantic.webp");
+  --color-bg-primary: #07383c;
+  --color-bg-secondary: #0b3035;
+  --color-bg-tertiary: #16434a;
+  --color-border: #30565a;
+  --color-border-subtle: #628f90;
+  --color-text-primary: #ecf6f4;
+  --color-text-secondary: #d1e3df;
+  --color-text-muted: #a1bfbd;
+  --color-accent-400: #89e1c8;
+  --color-accent-500: #79cdb6;
+  --color-accent-600: #bcf7de;
+  --color-heading: #dbe5ed;
+}
+
+html[data-theme="atlantic"] body {
+  background-image: linear-gradient(var(--color-bg-primary), #051f26 min(100%, 64rem));
+}
+
+[data-theme="highlands"] {
+  --banner: url("/assets/highlands.webp");
+  --color-bg-primary: #2b252b;
+  --color-bg-secondary: #342d34;
+  --color-bg-tertiary: #423841;
+  --color-border: #584753;
+  --color-border-subtle: #89717e;
+  --color-text-primary: #f6ede7;
+  --color-text-secondary: #e1d7d4;
+  --color-text-muted: #bcabb4;
+  --color-accent-400: #dbb3d6;
+  --color-accent-500: #cba4c6;
+  --color-accent-600: #f5d2ed;
+  --color-heading: #ecc295;
+}
+
+html[data-theme="highlands"] .banner {
+  background-position: center 29%;
+}
+
+@layer components {
+  .theme-picker {
+    position: relative;
+  }
+
+  .theme-picker summary {
+    @apply flex cursor-pointer items-center gap-1.5 list-none;
+  }
+
+  .theme-picker summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .swatch {
+    @apply size-4 rounded-full;
+    background: linear-gradient(120deg,
+      var(--color-bg-primary) 37%,
+      var(--color-heading) 37% 62%,
+      var(--color-accent-400) 62%);
+    box-shadow: 0 0 0 1px var(--color-border-subtle);
+  }
+
+  .theme-picker fieldset {
+    @apply absolute right-0 z-10 mt-2 w-44 rounded border border-border bg-bg-secondary p-1 shadow-lg;
+    max-height: min(26rem, 70dvh);
+    overflow-y: auto;
+  }
+
+  .theme-picker label {
+    @apply flex cursor-pointer items-center gap-3 px-3 py-2 text-sm text-text-secondary;
+  }
+
+  .theme-picker label:hover,
+  .theme-picker label:has(:focus-visible) {
+    background: var(--color-bg-tertiary);
+  }
+
+  .theme-picker label:has(:checked)::after {
+    content: "✓";
+    margin-left: auto;
+    color: var(--color-heading);
+  }
+}

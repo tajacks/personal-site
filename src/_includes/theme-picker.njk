@@ -1,0 +1,19 @@
+<details class="theme-picker" hidden>
+  <summary class="nav-link">
+    <span class="swatch"></span>
+    <span class="max-sm:sr-only">Theme</span>
+    <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </svg>
+  </summary>
+  <fieldset>
+    <legend class="sr-only">Theme</legend>
+    {% for id, name in themes %}
+    <label>
+      <input class="sr-only" type="radio" name="theme" value="{{ id }}">
+      <span class="swatch" data-theme="{{ id }}"></span>
+      {{ name }}
+    </label>
+    {% endfor %}
+  </fieldset>
+</details>

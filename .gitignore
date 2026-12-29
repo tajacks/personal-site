@@ -20,3 +20,6 @@ deploy.sh
 
 # Site content
 _site
+
+# Local reading list
+/reading-list.yaml

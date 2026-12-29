@@ -8,8 +8,6 @@
     "github": "https://github.com/tajacks"
   },
   "nav": [
-    { "text": "Home", "url": "/" },
-    { "text": "Bookshelf", "url": "/bookshelf/" },
     { "text": "Notes", "url": "/notes/" }
   ]
 }

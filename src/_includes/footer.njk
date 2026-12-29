@@ -1,10 +1,8 @@
-<footer class="border-t border-border py-8 mt-auto">
-  <div class="container-narrow">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-text-muted">
-      <p>&copy; {{ "" | year }} {{ site.author.name }}</p>
-      <a href="{{ site.author.github }}" class="hover:text-text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-        GitHub
-      </a>
-    </div>
+<footer class="container-narrow mt-auto">
+  <div class="flex items-center justify-between py-8 text-sm text-text-muted">
+    <p>&copy; {{ "" | year }} {{ site.author.name }}</p>
+    <a href="{{ site.author.github }}" class="text-text-muted hover:text-accent-400" target="_blank" rel="noopener noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
   </div>
 </footer>

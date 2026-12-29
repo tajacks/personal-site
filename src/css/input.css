@@ -1,57 +1,116 @@
 @import "tailwindcss";
+@import "./themes.css";
 
-/* Site color palette */
-@theme {
-  --color-bg-primary: #22262a;
-  --color-bg-secondary: #2a2f34;
-  --color-bg-tertiary: #363c42;
-  --color-border: #363c42;
-  --color-border-subtle: #464d54;
-  --color-text-primary: #f0f2f3;
-  --color-text-secondary: #c0c6cb;
-  --color-text-muted: #7a838a;
-  /* Deep lake blue accent */
-  --color-accent-400: #5a8fa8;
-  --color-accent-500: #4a7f98;
-  --color-accent-600: #6a9fb8;
-}
-
-/* Base styles */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     @apply bg-bg-primary text-text-secondary antialiased;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: system-ui, sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-text-primary font-semibold;
+  h1, h2 {
+    @apply font-mono font-semibold text-heading;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 4vw, 1.85rem);
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  h3, h4, h5, h6 {
+    @apply text-text-primary font-medium;
   }
 
   a {
-    @apply text-accent-400 hover:text-accent-600 transition-colors;
+    @apply text-accent-400 hover:text-accent-600 hover:underline;
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-heading);
+    outline-offset: 4px;
   }
 
   p {
-    @apply leading-relaxed;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: var(--color-heading);
+    color: var(--color-bg-primary);
   }
 }
 
-/* Component styles */
 @layer components {
   .container-narrow {
-    @apply max-w-3xl mx-auto px-6;
+    @apply w-full mx-auto px-5 sm:px-6;
+    max-width: 48rem;
+  }
+
+  .site-name {
+    @apply font-mono font-semibold text-heading hover:no-underline;
+    font-size: 1.3rem;
+    letter-spacing: -0.045em;
   }
 
   .nav-link {
-    @apply text-text-muted hover:text-text-primary transition-colors py-2;
+    @apply font-mono text-sm text-text-muted hover:text-accent-400 py-2;
   }
 
-  .nav-link-active {
-    @apply text-accent-400;
+  .nav-link[aria-current] {
+    @apply text-heading underline;
+    text-underline-offset: 0.35em;
+  }
+
+  @media (width < 30rem) {
+    .site-name {
+      font-size: 1.0625rem;
+    }
+
+    .nav-link {
+      font-size: clamp(0.75rem, 3.5vw, 0.8125rem);
+    }
+  }
+
+  .banner {
+    width: 100%;
+    height: clamp(6.75rem, 22vw, 10.5rem);
+    background: var(--banner, url("/assets/lake.jpg")) 56% center / cover no-repeat;
+  }
+
+  .home section {
+    @apply mt-8 sm:mt-10;
+    font-size: 1.0625rem;
+  }
+
+  .home h1, .home h2 {
+    @apply text-xl mb-3;
+  }
+
+  .home p + p {
+    @apply mt-3;
+  }
+
+  .home a {
+    @apply underline decoration-accent-400/40 hover:decoration-accent-400;
+  }
+
+  .home li {
+    @apply grid items-baseline gap-x-4 py-1;
+    grid-template-columns: 1fr auto;
+  }
+
+  .home time {
+    @apply font-mono text-sm text-text-muted;
   }
 
   .card {
@@ -68,22 +127,6 @@
 
   .btn-outline {
     @apply border border-border text-text-secondary hover:border-border-subtle hover:text-text-primary;
-  }
-
-  .section-heading {
-    @apply text-xl font-semibold text-text-primary mb-4;
-  }
-
-  .link-list {
-    @apply space-y-3;
-  }
-
-  .link-list a {
-    @apply block text-text-secondary hover:text-accent-400 transition-colors;
-  }
-
-  .divider {
-    @apply border-t border-border my-8;
   }
 
   /* Prose styling for markdown content */
@@ -229,10 +272,10 @@
 
 }
 
-/* Prism.js syntax highlighting theme (dark) */
+/* Prism.js syntax highlighting */
 code[class*="language-"],
 pre[class*="language-"] {
-  color: #f0f2f3;
+  color: var(--color-text-primary);
   background: none;
   font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
   text-align: left;
@@ -254,7 +297,7 @@ pre[class*="language-"] {
 
 :not(pre) > code[class*="language-"],
 pre[class*="language-"] {
-  background: #2a2f34;
+  background: var(--color-bg-secondary);
 }
 
 :not(pre) > code[class*="language-"] {
@@ -267,11 +310,11 @@ pre[class*="language-"] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #7a838a;
+  color: var(--color-text-muted);
 }
 
 .token.punctuation {
-  color: #c0c6cb;
+  color: var(--color-text-secondary);
 }
 
 .token.property,
@@ -281,7 +324,7 @@ pre[class*="language-"] {
 .token.constant,
 .token.symbol,
 .token.deleted {
-  color: #f07178;
+  color: light-dark(#9a2434, #ff928f);
 }
 
 .token.selector,
@@ -290,7 +333,7 @@ pre[class*="language-"] {
 .token.char,
 .token.builtin,
 .token.inserted {
-  color: #c3e88d;
+  color: light-dark(#335e26, #c4dd98);
 }
 
 .token.operator,
@@ -298,24 +341,24 @@ pre[class*="language-"] {
 .token.url,
 .language-css .token.string,
 .style .token.string {
-  color: #5a8fa8;
+  color: light-dark(#045b66, #88d8dc);
 }
 
 .token.atrule,
 .token.attr-value,
 .token.keyword {
-  color: #c792ea;
+  color: light-dark(#673599, #cea4fa);
 }
 
 .token.function,
 .token.class-name {
-  color: #82aaff;
+  color: light-dark(#244f9b, #9ebffd);
 }
 
 .token.regex,
 .token.important,
 .token.variable {
-  color: #f78c6c;
+  color: light-dark(#893b0f, #ffb591);
 }
 
 .token.important,

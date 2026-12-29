@@ -32,6 +32,12 @@ export default function(eleventyConfig) {
     });
   });
 
+  // The homepage uses the publication date instead of the file timestamp.
+  eleventyConfig.addFilter("recentNotes", notes => {
+    const posted = note => new Date(note.data.updated || note.data.created || note.date);
+    return [...notes].sort((a, b) => posted(b) - posted(a)).slice(0, 3);
+  });
+
   // Group notes by category
   eleventyConfig.addCollection("notesByCategory", function(collectionApi) {
     const notes = collectionApi.getFilteredByGlob("src/notes/*.md");
@@ -100,7 +106,7 @@ export default function(eleventyConfig) {
   // Add a filter for formatting dates
   eleventyConfig.addFilter("dateFormat", (date) => {
     const d = new Date(date);
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    const options = { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
     return d.toLocaleDateString('en-US', options);
   });
 
@@ -108,41 +114,6 @@ export default function(eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (date) => {
     const d = new Date(date);
     return d.toISOString().split('T')[0];
-  });
-
-  // Get unique years from books array, sorted descending
-  eleventyConfig.addFilter("bookYears", (books) => {
-    const years = books.map(b => b.year).filter(y => y != null);
-    return [...new Set(years)].sort((a, b) => b - a);
-  });
-
-  // Filter books by year
-  eleventyConfig.addFilter("byYear", (books, year) => {
-    return books.filter(b => b.year === year);
-  });
-
-  // Filter books by status
-  eleventyConfig.addFilter("byStatus", (books, status) => {
-    return books.filter(b => b.status === status);
-  });
-
-  // Filter books without a year
-  eleventyConfig.addFilter("withoutYear", (books) => {
-    return books.filter(b => !b.year);
-  });
-
-  // Map book category to icon
-  eleventyConfig.addFilter("bookIcon", (category) => {
-    const icons = {
-      'fiction': '📖',
-      'technical': '💻',
-      'self-help': '💡',
-      'philosophy': '🤔',
-      'non-fiction': '📚',
-      'science': '🔬',
-      'food-drink': '☕'
-    };
-    return icons[category] || '📚';
   });
 
   // Get all unique tags from notes
